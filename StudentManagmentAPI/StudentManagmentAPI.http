@@ -1,6 +1,4 @@
-@StudentManagmentAPI_HostAddress = http://localhost:5243
 
-GET {{StudentManagmentAPI_HostAddress}}/weatherforecast/
-Accept: application/json
+@StudentManagementAPI_HostAddress = http://localhost:5243
 
-###
+DELETE http://localhost:5243/api/Students/1
