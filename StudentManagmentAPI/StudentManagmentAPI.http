@@ -1,6 +1,43 @@
-@StudentManagmentAPI_HostAddress = http://localhost:5243
 
-GET {{StudentManagmentAPI_HostAddress}}/weatherforecast/
+@StudentManagementAPI_HostAddress = http://localhost:5243
+
+### Get all students
+GET {{StudentManagementAPI_HostAddress}}/api/Students
 Accept: application/json
 
 ###
+
+### Create a student
+POST {{StudentManagementAPI_HostAddress}}/api/Students
+Content-Type: application/json
+
+{
+  "firstName": "Sinoyolo",
+  "lastName": "Mabuza",
+  "email": "sinoyolo@example.com",
+  "age": 22
+}
+
+###
+
+### Get student by ID
+GET {{StudentManagementAPI_HostAddress}}/api/Students/1
+Accept: application/json
+
+###
+
+### Update student
+PUT {{StudentManagementAPI_HostAddress}}/api/Students/1
+Content-Type: application/json
+
+{
+  "firstName": "Sinoyolo",
+  "lastName": "Mabuza",
+  "email": "updated@example.com",
+  "age": 23
+}
+
+###
+
+### Delete student
+DELETE {{StudentManagementAPI_HostAddress}}/api/Students/1
