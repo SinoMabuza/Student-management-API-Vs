@@ -1,106 +1,90 @@
-﻿using StudentManagementAPI.DTOs;
+using StudentManagementAPI.DTOs;
 using StudentManagementAPI.Models;
 using StudentManagementAPI.Data;
 
-namespace StudentManagementAPI.Services
+namespace StudentManagementAPI.Services;
+
+public class StudentService : IStudentService
 {
+    private readonly ApplicationDbContext _context;
 
-
-    public class StudentService : IStudentService
+    public StudentService(ApplicationDbContext context)
     {
-        private readonly ApplicationDbContext _context;
+        _context = context;
+    }
 
-        public StudentService(ApplicationDbContext context)
+    public List<StudentDto> GetAllStudents()
+    {
+        return _context.Students.Select(student => new StudentDto
         {
-            _context = context;
+            Id = student.Id,
+            FirstName = student.FirstName,
+            LastName = student.LastName,
+            Email = student.Email,
+            Age = student.Age
+        }).ToList();
+    }
+
+    public StudentDto? GetStudentById(int id)
+    {
+        var student = _context.Students.FirstOrDefault(s => s.Id == id);
+        if (student == null)
+        {
+            return null;
         }
 
-        public List<StudentDto> GetAllStudents()
+        return new StudentDto
         {
-            return _context.Students.Select(student => new StudentDto
-            {
-                Id = student.Id,
-                FirstName = student.FirstName,
-                LastName = student.LastName,
-                Email = student.Email,
-                Age = student.Age
-            }).ToList();
+            Id = student.Id,
+            FirstName = student.FirstName,
+            LastName = student.LastName,
+            Email = student.Email,
+            Age = student.Age
+        };
+    }
+
+    public StudentDto CreateStudent(CreateStudentDto studentDto)
+    {
+        var student = new Student(0, studentDto.FirstName, studentDto.LastName, studentDto.Email, studentDto.Age);
+        _context.Students.Add(student);
+        _context.SaveChanges();
+
+        return new StudentDto
+        {
+            Id = student.Id,
+            FirstName = student.FirstName,
+            LastName = student.LastName,
+            Email = student.Email,
+            Age = student.Age
+        };
+    }
+
+    public bool UpdateStudent(int id, UpdateStudentDto studentDto)
+    {
+        var student = _context.Students.FirstOrDefault(s => s.Id == id);
+        if (student == null)
+        {
+            return false;
         }
 
-        public StudentDto? GetStudentById(int id)
+        student.FirstName = studentDto.FirstName;
+        student.LastName = studentDto.LastName;
+        student.Email = studentDto.Email;
+        student.Age = studentDto.Age;
+        _context.SaveChanges();
+        return true;
+    }
+
+    public bool DeleteStudent(int id)
+    {
+        var student = _context.Students.FirstOrDefault(s => s.Id == id);
+        if (student == null)
         {
-            var student = _context.Students.FirstOrDefault(s => s.Id == id);
-
-            if (student == null)
-            {
-                return null;
-            }
-
-            return new StudentDto
-            {
-                Id = student.Id,
-                FirstName = student.FirstName,
-                LastName = student.LastName,
-                Email = student.Email,
-                Age = student.Age
-            };
+            return false;
         }
 
-        public StudentDto CreateStudent(CreateStudentDto studentDto)
-        {
-            var student = new Student(
-                0,
-                studentDto.FirstName,
-                studentDto.LastName,
-                studentDto.Email,
-                studentDto.Age
-            );
-
-            _context.Students.Add(student);
-            _context.SaveChanges();
-
-            return new StudentDto
-            {
-                Id = student.Id,
-                FirstName = student.FirstName,
-                LastName = student.LastName,
-                Email = student.Email,
-                Age = student.Age
-            };
-        }
-
-        public bool UpdateStudent(int id, UpdateStudentDto studentDto)
-        {
-            var student = _context.Students.FirstOrDefault(s => s.Id == id);
-
-            if (student == null)
-            {
-                return false;
-            }
-
-            student.FirstName = studentDto.FirstName;
-            student.LastName = studentDto.LastName;
-            student.Email = studentDto.Email;
-            student.Age = studentDto.Age;
-
-            _context.SaveChanges();
-
-            return true;
-        }
-
-        public bool DeleteStudent(int id)
-        {
-            var student = _context.Students.FirstOrDefault(s => s.Id == id);
-
-            if (student == null)
-            {
-                return false;
-            }
-
-            _context.Students.Remove(student);
-            _context.SaveChanges();
-
-            return true;
-        }
-    } 
+        _context.Students.Remove(student);
+        _context.SaveChanges();
+        return true;
+    }
 }

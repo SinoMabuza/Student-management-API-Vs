@@ -2,8 +2,6 @@ using StudentManagementAPI.Data;
 using StudentManagementAPI.Services;
 using Microsoft.EntityFrameworkCore;
 
-
-
 var builder = WebApplication.CreateBuilder(args);
 
 builder.Services.AddControllers();

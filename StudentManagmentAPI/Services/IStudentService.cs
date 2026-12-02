@@ -1,6 +1,4 @@
-﻿using StudentManagementAPI.DTOs;
-using StudentManagementAPI.Models;
-using StudentManagementAPI.Data;
+using StudentManagementAPI.DTOs;
 
 namespace StudentManagementAPI.Services
 {

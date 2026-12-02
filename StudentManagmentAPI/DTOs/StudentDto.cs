@@ -1,4 +1,4 @@
-﻿namespace StudentManagementAPI.DTOs
+namespace StudentManagementAPI.DTOs
 {
     public class StudentDto
     {
